@@ -132,7 +132,7 @@ The final model will be selected based on its ability to identify churners effec
 | Seaborn | Statistical visualisation |
 | Scikit-learn | Machine Learning |
 | Jupyter Notebook | Model development |
-| Joblib / Pickle | Model saving |
+| Joblib | Model saving |
 | FastAPI | Backend API |
 | HTML, CSS, JavaScript | Frontend |
 | Git & GitHub | Version control |
