@@ -1,0 +1,222 @@
+warning: in the working copy of 'EDA/EDA.ipynb', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/EDA/EDA.ipynb b/EDA/EDA.ipynb[m
+[1mindex 1e22838..bf90308 100644[m
+[1m--- a/EDA/EDA.ipynb[m
+[1m+++ b/EDA/EDA.ipynb[m
+[36m@@ -22,222 +22,25 @@[m
+   },[m
+   {[m
+    "cell_type": "code",[m
+[31m-   "execution_count": 3,[m
+[32m+[m[32m   "execution_count": 2,[m
+    "id": "6d0513c1",[m
+    "metadata": {},[m
+    "outputs": [[m
+     {[m
+[31m-     "name": "stdout",[m
+[31m-     "output_type": "stream",[m
+[31m-     "text": [[m
+[31m-      "Rows and columns: (7043, 21)\n"[m
+[32m+[m[32m     "ename": "FileNotFoundError",[m
+[32m+[m[32m     "evalue": "[Errno 2] No such file or directory: '../preprocess/data/raw_data.csv'",[m
+[32m+[m[32m     "output_type": "error",[m
+[32m+[m[32m     "traceback": [[m
+[32m+[m[32m      "\u001b[0;31m---------------------------------------------------------------------------\u001b[0m",[m
+[32m+[m[32m      "\u001b[0;31mFileNotFoundError\u001b[0m                         Traceback (most recent call last)",[m
+[32m+[m[32m      "\u001b[0;32m/tmp/ipykernel_1366/1190658991.py\u001b[0m in \u001b[0;36m<cell line: 0>\u001b[0;34m()\u001b[0m\n\u001b[0;32m----> 1\u001b[0;31m \u001b[0mdf\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mpd\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mread_csv\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m\"../preprocess/data/raw_data.csv\"\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m      2\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m      3\u001b[0m \u001b[0mprint\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m\"Rows and columns:\"\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mdf\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mshape\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m      4\u001b[0m \u001b[0mdf\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mhead\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",[m
+[32m+[m[32m      "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/pandas/io/parsers/readers.py\u001b[0m in \u001b[0;36mread_csv\u001b[0;34m(filepath_or_buffer, sep, delimiter, header, names, index_col, usecols, dtype, engine, converters, true_values, false_values, skipinitialspace, skiprows, skipfooter, nrows, na_values, keep_default_na, na_filter, verbose, skip_blank_lines, parse_dates, infer_datetime_format, keep_date_col, date_parser, date_format, dayfirst, cache_dates, iterator, chunksize, compression, thousands, decimal, lineterminator, quotechar, quoting, doublequote, escapechar, comment, encoding, encoding_errors, dialect, on_bad_lines, delim_whitespace, low_memory, memory_map, float_precision, storage_options, dtype_backend)\u001b[0m\n\u001b[1;32m   1024\u001b[0m     \u001b[0mkwds\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mupdate\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mkwds_defaults\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m   1025\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m-> 1026\u001b[0;31m     \u001b[0;32mreturn\u001b[0m \u001b[0m_read\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mfilepath_or_buffer\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mkwds\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m   1027\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m   1028\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n",[m
+[32m+[m[32m      "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/pandas/io/parsers/readers.py\u001b[0m in \u001b[0;36m_read\u001b[0;34m(filepath_or_buffer, kwds)\u001b[0m\n\u001b[1;32m    618\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    619\u001b[0m     \u001b[0;31m# Create the parser.\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m--> 620\u001b[0;31m     \u001b[0mparser\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mTextFileReader\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mfilepath_or_buffer\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0;34m**\u001b[0m\u001b[0mkwds\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m    621\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    622\u001b[0m     \u001b[0;32mif\u001b[0m \u001b[0mchunksize\u001b[0m \u001b[0;32mor\u001b[0m \u001b[0miterator\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",[m
+[32m+[m[32m      "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/pandas/io/parsers/readers.py\u001b[0m in \u001b[0;36m__init__\u001b[0;34m(self, f, engine, **kwds)\u001b[0m\n\u001b[1;32m   1618\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m   1619\u001b[0m         \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mhandles\u001b[0m\u001b[0;34m:\u001b[0m \u001b[0mIOHandles\u001b[0m \u001b[0;34m|\u001b[0m \u001b[0;32mNone\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0;32mNone\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m-> 1620\u001b[0;31m         \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0m_engine\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0m_make_engine\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mf\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mengine\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m   1621\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m   1622\u001b[0m     \u001b[0;32mdef\u001b[0m \u001b[0mclose\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mself\u001b[0m\u001b[0;34m)\u001b[0m \u001b[0;34m->\u001b[0m \u001b[0;32mNone\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",[m
+[32m+[m[32m      "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/pandas/io/parsers/readers.py\u001b[0m in \u001b[0;36m_make_engine\u001b[0;34m(self, f, engine)\u001b[0m\n\u001b[1;32m   1878\u001b[0m                 \u001b[0;32mif\u001b[0m \u001b[0;34m\"b\"\u001b[0m \u001b[0;32mnot\u001b[0m \u001b[0;32min\u001b[0m \u001b[0mmode\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m   1879\u001b[0m                     \u001b[0mmode\u001b[0m \u001b[0;34m+=\u001b[0m \u001b[0;34m\"b\"\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m-> 1880\u001b[0;31m             self.handles = get_handle(\n\u001b[0m\u001b[1;32m   1881\u001b[0m                 \u001b[0mf\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m   1882\u001b[0m                 \u001b[0mmode\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",[m
+[32m+[m[32m      "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/pandas/io/common.py\u001b[0m in \u001b[0;36mget_handle\u001b[0;34m(path_or_buf, mode, encoding, compression, memory_map, is_text, errors, storage_options)\u001b[0m\n\u001b[1;32m    871\u001b[0m         \u001b[0;32mif\u001b[0m \u001b[0mioargs\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mencoding\u001b[0m \u001b[0;32mand\u001b[0m \u001b[0;34m\"b\"\u001b[0m \u001b[0;32mnot\u001b[0m \u001b[0;32min\u001b[0m \u001b[0mioargs\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mmode\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    872\u001b[0m             \u001b[0;31m# Encoding\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m--> 873\u001b[0;31m             handle = open(\n\u001b[0m\u001b[1;32m    874\u001b[0m                 \u001b[0mhandle\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    875\u001b[0m                 \u001b[0mioargs\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mmode\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",[m
+[32m+[m[32m      "\u001b[0;31mFileNotFoundError\u001b[0m: [Errno 2] No such file or directory: '../preprocess/data/raw_data.csv'"[m
+      ][m
+[31m-    },[m
+[31m-    {[m
+[31m-     "data": {[m
+[31m-      "text/html": [[m
+[31m-       "<div>\n",[m
+[31m-       "<style scoped>\n",[m
+[31m-       "    .dataframe tbody tr th:only-of-type {\n",[m
+[31m-       "        vertical-align: middle;\n",[m
+[31m-       "    }\n",[m
+[31m-       "\n",[m
+[31m-       "    .dataframe tbody tr th {\n",[m
+[31m-       "        vertical-align: top;\n",[m
+[31m-       "    }\n",[m
+[31m-       "\n",[m
+[31m-       "    .dataframe thead th {\n",[m
+[31m-       "        text-align: right;\n",[m
+[31m-       "    }\n",[m
+[31m-       "</style>\n",[m
+[31m-       "<table border=\"1\" class=\"dataframe\">\n",[m
+[31m-       "  <thead>\n",[m
+[31m-       "    <tr style=\"text-align: right;\">\n",[m
+[31m-       "      <th></th>\n",[m
+[31m-       "      <th>customerID</th>\n",[m
+[31m-       "      <th>gender</th>\n",[m
+[31m-       "      <th>SeniorCitizen</th>\n",[m
+[31m-       "      <th>Partner</th>\n",[m
+[31m-       "      <th>Dependents</th>\n",[m
+[31m-       "      <th>tenure</th>\n",[m
+[31m-       "      <th>PhoneService</th>\n",[m
+[31m-       "      <th>MultipleLines</th>\n",[m
+[31m-       "      <th>InternetService</th>\n",[m
+[31m-       "      <th>OnlineSecurity</th>\n",[m
+[31m-       "      <th>...</th>\n",[m
+[31m-       "      <th>DeviceProtection</th>\n",[m
+[31m-       "      <th>TechSupport</th>\n",[m
+[31m-       "      <th>StreamingTV</th>\n",[m
+[31m-       "      <th>StreamingMovies</th>\n",[m
+[31m-       "      <th>Contract</th>\n",[m
+[31m-       "      <th>PaperlessBilling</th>\n",[m
+[31m-       "      <th>PaymentMethod</th>\n",[m
+[31m-       "      <th>MonthlyCharges</th>\n",[m
+[31m-       "      <th>TotalCharges</th>\n",[m
+[31m-       "      <th>Churn</th>\n",[m
+[31m-       "    </tr>\n",[m
+[31m-       "  </thead>\n",[m
+[31m-       "  <tbody>\n",[m
+[31m-       "    <tr>\n",[m
+[31m-       "      <th>0</th>\n",[m
+[31m-       "      <td>7590-VHVEG</td>\n",[m
+[31m-       "      <td>Female</td>\n",[m
+[31m-       "      <td>0</td>\n",[m
+[31m-       "      <td>Yes</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>1</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No phone service</td>\n",[m
+[31m-       "      <td>DSL</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>...</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>Month-to-month</td>\n",[m
+[31m-       "      <td>Yes</td>\n",[m
+[31m-       "      <td>Electronic check</td>\n",[m
+[31m-       "      <td>29.85</td>\n",[m
+[31m-       "      <td>29.85</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "    </tr>\n",[m
+[31m-       "    <tr>\n",[m
+[31m-       "      <th>1</th>\n",[m
+[31m-       "      <td>5575-GNVDE</td>\n",[m
+[31m-       "      <td>Male</td>\n",[m
+[31m-       "      <td>0</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>34</td>\n",[m
+[31m-       "      <td>Yes</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>DSL</td>\n",[m
+[31m-       "      <td>Yes</td>\n",[m
+[31m-       "      <td>...</td>\n",[m
+[31m-       "      <td>Yes</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>One year</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>Mailed check</td>\n",[m
+[31m-       "      <td>56.95</td>\n",[m
+[31m-       "      <td>1889.5</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "    </tr>\n",[m
+[31m-       "    <tr>\n",[m
+[31m-       "      <th>2</th>\n",[m
+[31m-       "      <td>3668-QPYBK</td>\n",[m
+[31m-       "      <td>Male</td>\n",[m
+[31m-       "      <td>0</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>2</td>\n",[m
+[31m-       "      <td>Yes</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>DSL</td>\n",[m
+[31m-       "      <td>Yes</td>\n",[m
+[31m-       "      <td>...</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>Month-to-month</td>\n",[m
+[31m-       "      <td>Yes</td>\n",[m
+[31m-       "      <td>Mailed check</td>\n",[m
+[31m-       "      <td>53.85</td>\n",[m
+[31m-       "      <td>108.15</td>\n",[m
+[31m-       "      <td>Yes</td>\n",[m
+[31m-       "    </tr>\n",[m
+[31m-       "    <tr>\n",[m
+[31m-       "      <th>3</th>\n",[m
+[31m-       "      <td>7795-CFOCW</td>\n",[m
+[31m-       "      <td>Male</td>\n",[m
+[31m-       "      <td>0</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>45</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No phone service</td>\n",[m
+[31m-       "      <td>DSL</td>\n",[m
+[31m-       "      <td>Yes</td>\n",[m
+[31m-       "      <td>...</td>\n",[m
+[31m-       "      <td>Yes</td>\n",[m
+[31m-       "      <td>Yes</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>One year</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>Bank transfer (automatic)</td>\n",[m
+[31m-       "      <td>42.30</td>\n",[m
+[31m-       "      <td>1840.75</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "    </tr>\n",[m
+[31m-       "    <tr>\n",[m
+[31m-       "      <th>4</th>\n",[m
+[31m-       "      <td>9237-HQITU</td>\n",[m
+[31m-       "      <td>Female</td>\n",[m
+[31m-       "      <td>0</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>2</td>\n",[m
+[31m-       "      <td>Yes</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>Fiber optic</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>...</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>No</td>\n",[m
+[31m-       "      <td>Month-to-month</td>\n",[m
+[31m-       "      <td>Yes</td>\n",[m
+[31m-       "      <td>Electronic check</td>\n",[m
+[31m-       "      <td>70.70</td>\n",[m
+[31m-       "      <td>151.65</td>\n",[m
+[31m-       "      <td>Yes</td>\n",[m
+[31m-       "    </tr>\n",[m
+[31m-       "  </tbody>\n",[m
+[31m-       "</table>\n",[m
+[31m-       "<p>5 rows × 21 columns</p>\n",[m
+[31m-       "</div>"[m
+[31m-      ],[m
+[31m-      "text/plain": [[m
+[31m-       "   customerID  gender  SeniorCitizen Partner Dependents  tenure PhoneService  \\\n",[m
+[31m-       "0  7590-VHVEG  Female              0     Yes         No       1           No   \n",[m
+[31m-       "1  5575-GNVDE    Male              0      No         No      34          Yes   \n",[m
+[31m-       "2  3668-QPYBK    Male              0      No         No       2          Yes   \n",[m
+[31m-       "3  7795-CFOCW    Male              0      No         No      45           No   \n",[m
+[31m-       "4  9237-HQITU  Female              0      No         No       2          Yes   \n",[m
+[31m-       "\n",[m
+[31m-       "      MultipleLines InternetService OnlineSecurity  ... DeviceProtection  \\\n",[m
+[31m-       "0  No phone service             DSL             No  ...               No   \n",[m
+[31m-       "1                No             DSL            Yes  ...              Yes   \n",[m
+[31m-       "2                No             DSL            Yes  ...               No   \n",[m
+[31m-       "3  No phone service             DSL            Yes  ...              Yes   \n",[m
+[31m-       "4                No     Fiber optic             No  ...               No   \n",[m
+[31m-       "\n",[m
+[31m-       "  TechSupport StreamingTV StreamingMovies        Contract PaperlessBilling  \\\n",[m
+[31m-       "0          No          No              No  Month-to-month              Yes   \n",[m
+[31m-       "1          No          No        
