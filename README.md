@@ -2,6 +2,19 @@
 
 ### Turning Customer Data into Smarter Retention Strategies.
 
+<p align="center">
+
+![Python](https://img.shields.io/badge/Python-3.x-blue?style=flat-square&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-Data_Analysis-150458?style=flat-square&logo=pandas)
+![NumPy](https://img.shields.io/badge/NumPy-Numerical_Computing-013243?style=flat-square&logo=numpy)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Machine_Learning-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=flat-square&logo=jupyter&logoColor=white)
+
+![GitHub](https://img.shields.io/badge/GitHub-Version_Control-181717?style=flat-square&logo=github)
+![Domain](https://img.shields.io/badge/Domain-Telecommunications-blue?style=flat-square)
+
+</p>
+
 An end-to-end Machine Learning project that explores customer behavior, uncovers churn patterns, and predicts customers who are likely to discontinue their telecom services.
 
 ---
