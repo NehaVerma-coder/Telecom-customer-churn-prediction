@@ -1,268 +1,168 @@
-# Telecom-customer-churn-prediction
+# 📡 Telecom Customer Churn Prediction
 
-**Machine Learning | Predictive Analytics | Customer Retention**
+### Turning Customer Data into Smarter Retention Strategies.
 
-A data-driven Machine Learning project focused on analysing customer behaviour and predicting customer churn in the telecommunications industry.
+An end-to-end Machine Learning project that explores customer behavior, uncovers churn patterns, and predicts customers who are likely to discontinue their telecom services.
 
 ---
 
-## 1. Project Overview
+## 🌟 Overview
 
-Customer retention is an important factor in the growth and success of telecommunications companies. Understanding why customers discontinue services can help businesses make better decisions and improve customer relationships.
+What makes a customer leave a telecom company?
 
-This project focuses on developing a Machine Learning-based customer churn prediction system using historical telecom customer data.
+Is it pricing, service quality, contract type, or customer experience?
 
-The system analyses customer demographics, service subscriptions, contract information and billing patterns to identify customers who are more likely to discontinue their services.
+**Telecom Customer Churn Prediction** uses Data Analytics and Machine Learning to investigate these questions and identify customers who may be at risk of leaving.
 
-The project combines Exploratory Data Analysis, predictive modelling and application development to demonstrate how Machine Learning can support data-driven customer retention strategies.
+The goal is not just to predict churn, but to transform customer data into meaningful business insights that can support better retention decisions.
 
-## 2. Problem Statement
+## 🎯 Project Goals
 
-Telecommunication companies frequently face customer churn, resulting in revenue loss and increased customer acquisition costs.
+- Understand customer behavior and churn patterns.
+- Identify the major factors contributing to customer attrition.
+- Clean, transform, and prepare raw customer data.
+- Perform Exploratory Data Analysis (EDA).
+- Develop predictive Machine Learning models.
+- Evaluate model performance using appropriate metrics.
+- Generate actionable insights for customer retention.
 
-Traditional approaches to identifying dissatisfied customers may not effectively capture complex patterns in customer behaviour.
-
-The objective of this project is to develop a predictive model that identifies customers at risk of churn, evaluates the factors associated with their decisions and provides insights that can support proactive customer retention.
-
-## 3. Project Objectives
-
-- Perform data exploration and statistical analysis of telecom customer information.
-- Identify patterns and factors associated with customer churn.
-- Clean and preprocess the dataset for predictive modelling.
-- Develop meaningful business insights through data visualisation.
-- Train and compare multiple Machine Learning classification algorithms.
-- Evaluate model performance using appropriate classification metrics.
-- Determine a suitable prediction threshold.
-- Develop a REST API for real-time churn predictions.
-- Build a user-friendly interface for customer risk assessment.
-
-## 4. Dataset Description
+## 📊 Dataset Overview
 
 **Dataset:** Telco Customer Churn
 
-**Source:** [Kaggle – Telco Customer Churn Dataset](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
-
-| Attribute | Description |
+| Attribute | Details |
 |---|---|
-| Total Records | 7,043 |
+| Total Customers | 7,043 |
 | Total Features | 21 |
-| Data Format | CSV |
-| Target Variable | Churn |
-| ML Task | Binary Classification |
+| Prediction Target | Churn |
+| Problem Type | Binary Classification |
+| Domain | Telecommunications |
 
-The dataset contains customer demographics, account information, subscribed services, contract details and billing information.
+The dataset includes customer demographics, account information, subscribed services, contract details, billing information, and churn status.
 
-### Key Features
+## 🔍 Business Questions
 
-- **Customer Information:** Gender, Senior Citizen and Dependents.
-- **Account Information:** Tenure, Contract and Payment Method.
-- **Service Information:** Internet Service, Online Security and Tech Support.
-- **Billing Information:** Monthly Charges and Total Charges.
-- **Target Variable:** Churn (Yes/No).
+1. What percentage of customers are leaving the company?
+2. Which contract types experience the highest churn?
+3. Does monthly billing influence customer retention?
+4. Which telecom services are associated with higher churn?
+5. Which customer segments are most likely to discontinue services?
 
-## 5. Exploratory Data Analysis (EDA)
+## ⚙️ Project Workflow
 
-Exploratory Data Analysis will be performed to understand customer characteristics and discover patterns associated with churn.
+1. Data Collection and Understanding
+2. Data Inspection and Cleaning
+3. Exploratory Data Analysis
+4. Data Preprocessing
+5. Feature Engineering and Encoding
+6. Machine Learning Model Development
+7. Model Evaluation and Comparison
+8. Customer Churn Prediction
+9. Business Insights and Interpretation
 
-The analysis addresses five key business questions:
+## 🤖 Machine Learning Models
 
-| No. | Business Question | Analysis |
-|---|---|---|
-| 1 | What is the overall customer churn rate? | Churn distribution |
-| 2 | Which contract type has the highest churn rate? | Contract-wise churn analysis |
-| 3 | How does customer tenure relate to churn? | Tenure distribution |
-| 4 | What is the relationship between monthly charges and churn? | Billing analysis |
-| 5 | How does internet service type relate to churn? | Service-wise churn analysis |
+The project explores classification algorithms such as:
 
-Visualisations will be developed using Matplotlib and Seaborn to communicate findings effectively.
+- Logistic Regression
+- Random Forest Classifier
+- Gradient Boosting Classifier
 
-## 6. Data Preprocessing
+## 📈 Model Evaluation
 
-The following preprocessing techniques will be applied:
-
-- Data quality assessment and missing value treatment.
-- Conversion of `TotalCharges` into numerical format.
-- Removal of irrelevant features such as `customerID`.
-- Encoding of categorical variables.
-- Scaling of numerical features where appropriate.
-- Training and testing data separation.
-- Appropriate handling of class imbalance.
-- Prevention of data leakage through preprocessing pipelines.
-
-## 7. Machine Learning Approach
-
-The project will evaluate the following classification algorithms:
-
-**1. Logistic Regression**
-
-A statistical classification algorithm used as a baseline model for churn prediction.
-
-**2. Random Forest Classifier**
-
-An ensemble learning algorithm that combines multiple decision trees to identify complex relationships in customer data.
-
-**3. Gradient Boosting Classifier**
-
-An ensemble technique that builds models sequentially to improve predictive performance.
-
-### Model Evaluation Metrics
-
-Model performance will be assessed using:
+Model performance is assessed using:
 
 - Accuracy
 - Precision
 - Recall
 - F1-Score
-- ROC-AUC
 - Confusion Matrix
+- ROC-AUC Score
 
-Particular attention will be given to recall and precision to balance the identification of potential churners against unnecessary retention interventions.
+These metrics help evaluate prediction quality, particularly the model's ability to identify customers who are likely to churn.
 
-The final model will be selected based on its overall predictive performance and business suitability.
-
-## 8. Technology Stack
+## 🛠️ Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Programming Language | Python |
+| Programming | Python |
 | Data Manipulation | Pandas, NumPy |
-| Data Visualisation | Matplotlib, Seaborn |
+| Visualization | Matplotlib, Seaborn |
 | Machine Learning | Scikit-learn |
-| Development Environment | Jupyter Notebook, VS Code |
-| Model Persistence | Joblib |
-| Backend Framework | FastAPI |
-| Frontend | HTML, CSS, JavaScript |
+| Development | Jupyter Notebook, VS Code |
 | Version Control | Git, GitHub |
 
-## 9. Project Architecture
+## 🚀 Getting Started
 
-The application follows a modular structure separating data analysis, model development, backend services and frontend components.
-
-```text
-telecom-customer-churn-prediction/
-│
-├── data/
-│   └── WA_Fn-UseC_-Telco-Customer-Churn.csv
-│
-├── notebooks/
-│   └── churn_analysis.ipynb
-│
-├── models/
-│   └── churn_model.pkl
-│
-├── backend/
-│   └── main.py
-│
-├── frontend/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-│
-├── requirements.txt
-├── README.md
-└── .gitignore
-```
-
-## 10. Installation and Execution
-
-### Prerequisites
-
-- Python 3.10 or later
-- Git
-- Visual Studio Code
-
-### Step 1: Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/NehaVerma-coder/Telecom-customer-churn-prediction.git
 ```
 
-### Step 2: Navigate to the project directory
+### 2. Navigate to the Project
 
 ```bash
-cd telecom-customer-churn-prediction
+cd Telecom-customer-churn-prediction
 ```
 
-### Step 3: Create a virtual environment
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-### Step 4: Activate the environment (Windows)
+### 4. Activate the Environment
+
+For Windows:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+.venv\Scripts\activate
 ```
 
-### Step 5: Install dependencies
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 6: Launch Jupyter Notebook
+### 6. Launch Jupyter Notebook
 
 ```bash
 jupyter notebook
 ```
 
-Follow the notebook instructions to perform data analysis and model development.
+## 💡 Expected Business Impact
 
-## 11. Application Features
+This project aims to help telecom businesses:
 
-The planned application will provide:
+- Identify customers at risk of leaving.
+- Understand the reasons behind customer churn.
+- Develop targeted customer retention strategies.
+- Make data-driven business decisions.
+- Improve customer satisfaction and long-term loyalty.
 
-- Customer information input.
-- Automated churn prediction.
-- Predicted churn probability.
-- Customer risk classification.
-- API-based prediction processing.
-- A simple and accessible user interface.
+## 📌 Current Status
 
-## 12. Expected Business Impact
+🚧 **Project In Progress**
 
-The project aims to demonstrate how predictive analytics can help telecommunications businesses:
+More analysis, model development, and performance evaluation are being added.
 
-- Identify customers with a higher likelihood of churn.
-- Understand customer behaviour and churn-related factors.
-- Prioritise customer retention activities.
-- Make informed, data-driven decisions.
-- Improve customer retention planning.
-
-## 13. Future Enhancements
-
-Potential improvements include:
-
-- Model explainability using SHAP.
-- Hyperparameter optimisation.
-- Interactive analytics dashboard.
-- Customer segmentation.
-- Cloud-based application deployment.
-- Continuous model monitoring and performance evaluation.
-
-## 14. Project Status
-
-**Development Status: In Progress**
-
-The project covers the complete Machine Learning workflow, from dataset preparation and exploratory analysis to predictive model development and application deployment.
-
-Implementation results, model evaluation scores and application screenshots will be added as development progresses.
-
-## 15. Author
+## 👩‍💻 Author
 
 **Neha Verma**
 
-B.Tech | Information Technology
+B.Tech | Information Technology  
+Madhav Institute of Technology and Science, Gwalior
 
-Machine Learning & Data Analytics Enthusiast
-
-## 16. Acknowledgement
-
-I would like to thank Ayush Gupta for providing the project guidance and problem statement.
-
-I also acknowledge the contributors of the Telco Customer Churn dataset for making the data available for educational and analytical purposes.
+[GitHub Profile](https://github.com/NehaVerma-coder)
 
 ---
 
-*Developed as an academic Machine Learning project to explore practical applications of predictive analytics in the telecommunications industry.*
+<div align="center">
+
+### 📡 Turning Data into Decisions. Predicting Churn. Retaining Customers.
+
+*Built with Python, Data Analytics & Machine Learning.*
+
+</div>
