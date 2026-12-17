@@ -1,4 +1,4 @@
-import os
+from pathlib import Path
 import joblib
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -39,9 +39,12 @@ st.markdown("""
 # ==============================================================================
 # Constants & Paths
 # ==============================================================================
-DATA_PATH = "data/processed_data_with_churn.csv"
-MODEL_PKL_PATH = "models/churn_model.pkl"
-MODEL_JOBLIB_PATH = "models/best_churn_model.joblib"
+PROJECT_ROOT = Path(__file__).resolve().parent
+DATA_PATH = PROJECT_ROOT / "preprocess" / "data" / "processed_data_with_churn.csv"
+MODEL_PKL_PATH = PROJECT_ROOT / "models" / "churn_model.pkl"
+MODEL_JOBLIB_PATH = PROJECT_ROOT / "models" / "best_churn_model.joblib"
+TRAIN_MODEL_PATH = PROJECT_ROOT / "train" / "models" / "best_churn_model.joblib"
+PRODUCTION_MODEL_PATH = PROJECT_ROOT / "artifacts" / "churn_pipeline.joblib"
 
 # The exact 34 feature columns used during training
 FEATURE_COLUMNS = [
@@ -68,7 +71,7 @@ FEATURE_COLUMNS = [
 @st.cache_data
 def load_processed_data():
     """Load the preprocessed dataset used for KPIs and visualization."""
-    if not os.path.exists(DATA_PATH):
+    if not DATA_PATH.is_file():
         return None
     try:
         df = pd.read_csv(DATA_PATH)
@@ -81,16 +84,19 @@ def load_processed_data():
 def load_model_package():
     """
     Load the trained model package.
-    Supports either models/churn_model.pkl or models/best_churn_model.joblib.
+    Supports the production pipeline and the legacy model locations.
     """
-    chosen_path = None
-    if os.path.exists(MODEL_PKL_PATH):
-        chosen_path = MODEL_PKL_PATH
-    elif os.path.exists(MODEL_JOBLIB_PATH):
-        chosen_path = MODEL_JOBLIB_PATH
+    candidates = (
+        PRODUCTION_MODEL_PATH,
+        TRAIN_MODEL_PATH,
+        MODEL_PKL_PATH,
+        MODEL_JOBLIB_PATH,
+    )
+    chosen_path = next((path for path in candidates if path.is_file()), None)
 
     if not chosen_path:
-        return None, None, None, f"Model file not found at '{MODEL_PKL_PATH}' or '{MODEL_JOBLIB_PATH}'."
+        searched = ", ".join(str(path) for path in candidates)
+        return None, None, None, f"Model file not found. Searched: {searched}"
 
     try:
         loaded = joblib.load(chosen_path)
@@ -99,6 +105,10 @@ def load_model_package():
             scaler = loaded.get("scaler")
             feature_names = loaded.get("feature_names", FEATURE_COLUMNS)
             return model, scaler, feature_names, None
+        if hasattr(loaded, "feature_names_in_"):
+            return loaded, None, list(loaded.feature_names_in_), None
+        if hasattr(loaded, "named_steps"):
+            return loaded, None, FEATURE_COLUMNS, None
         else:
             # Standalone estimator
             return loaded, None, FEATURE_COLUMNS, None
@@ -190,6 +200,35 @@ def build_single_customer_features(
 
     return pd.DataFrame([row], columns=feature_names)
 
+def build_raw_customer_features(
+    gender, senior_citizen, partner, dependents, tenure, phone_service,
+    multiple_lines, internet_service, online_security, online_backup,
+    device_protection, tech_support, streaming_tv, streaming_movies,
+    contract, paperless_billing, payment_method, monthly_charges, total_charges
+):
+    """Build raw inputs for the production scikit-learn pipeline."""
+    return pd.DataFrame([{
+        "gender": gender,
+        "SeniorCitizen": 1 if senior_citizen == "Yes" else 0,
+        "Partner": partner,
+        "Dependents": dependents,
+        "tenure": tenure,
+        "PhoneService": phone_service,
+        "MultipleLines": multiple_lines,
+        "InternetService": internet_service,
+        "OnlineSecurity": online_security,
+        "OnlineBackup": online_backup,
+        "DeviceProtection": device_protection,
+        "TechSupport": tech_support,
+        "StreamingTV": streaming_tv,
+        "StreamingMovies": streaming_movies,
+        "Contract": contract,
+        "PaperlessBilling": paperless_billing,
+        "PaymentMethod": payment_method,
+        "MonthlyCharges": float(monthly_charges),
+        "TotalCharges": float(total_charges),
+    }])
+
 # ==============================================================================
 # Sidebar
 # ==============================================================================
@@ -223,11 +262,11 @@ model, scaler, feature_names, model_err = load_model_package()
 if df is None:
     st.warning(
         f"⚠️ Processed dataset not found at `{DATA_PATH}`. "
-        "Please run `python src/preprocess.py` to generate the processed data."
+        "Generate `preprocess/data/processed_data_with_churn.csv` before restarting the app."
     )
 
 if model_err:
-    st.error(f"⚠️ {model_err} Please run `python src/train.py` to train and save the model.")
+    st.error(f"⚠️ {model_err} Run `python scripts/train_model.py` from the project root.")
 
 # ==============================================================================
 # Section 1: Overview KPI Cards
@@ -428,28 +467,51 @@ else:
 
     if submit_btn:
         active_features = feature_names if feature_names else FEATURE_COLUMNS
-        input_df = build_single_customer_features(
-            gender=gender,
-            senior_citizen=senior_citizen,
-            partner=partner,
-            dependents=dependents,
-            tenure=tenure,
-            phone_service=phone_service,
-            multiple_lines=multiple_lines,
-            internet_service=internet_service,
-            online_security=online_security,
-            online_backup=online_backup,
-            device_protection=device_protection,
-            tech_support=tech_support,
-            streaming_tv=streaming_tv,
-            streaming_movies=streaming_movies,
-            contract=contract,
-            paperless_billing=paperless_billing,
-            payment_method=payment_method,
-            monthly_charges=monthly_charges,
-            total_charges=total_charges,
-            feature_names=active_features
-        )
+        if "tenure" in active_features and "PhoneService" in active_features:
+            input_df = build_raw_customer_features(
+                gender=gender,
+                senior_citizen=senior_citizen,
+                partner=partner,
+                dependents=dependents,
+                tenure=tenure,
+                phone_service=phone_service,
+                multiple_lines=multiple_lines,
+                internet_service=internet_service,
+                online_security=online_security,
+                online_backup=online_backup,
+                device_protection=device_protection,
+                tech_support=tech_support,
+                streaming_tv=streaming_tv,
+                streaming_movies=streaming_movies,
+                contract=contract,
+                paperless_billing=paperless_billing,
+                payment_method=payment_method,
+                monthly_charges=monthly_charges,
+                total_charges=total_charges
+            )
+        else:
+            input_df = build_single_customer_features(
+                gender=gender,
+                senior_citizen=senior_citizen,
+                partner=partner,
+                dependents=dependents,
+                tenure=tenure,
+                phone_service=phone_service,
+                multiple_lines=multiple_lines,
+                internet_service=internet_service,
+                online_security=online_security,
+                online_backup=online_backup,
+                device_protection=device_protection,
+                tech_support=tech_support,
+                streaming_tv=streaming_tv,
+                streaming_movies=streaming_movies,
+                contract=contract,
+                paperless_billing=paperless_billing,
+                payment_method=payment_method,
+                monthly_charges=monthly_charges,
+                total_charges=total_charges,
+                feature_names=active_features
+            )
 
         # Scale features if scaler exists
         if scaler is not None:
