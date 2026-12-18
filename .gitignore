@@ -9,3 +9,6 @@ venv/
 build/
 dist/
 *.egg-info/
+.venv
+.venv312
+.venv321/
