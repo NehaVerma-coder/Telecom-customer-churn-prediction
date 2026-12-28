@@ -1,0 +1,37 @@
+# Version control & local environments
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.venv
+.venv*
+venv
+.vscode
+
+# Python caches & build artifacts
+__pycache__
+*.py[cod]
+*$py.class
+.pytest_cache
+.coverage
+build
+dist
+*.egg-info
+
+# Development, notebooks & non-runtime files
+tests
+eda
+train
+scripts
+preprocess/src
+preprocess/data/raw_data.csv
+preprocess/data/processed_data.csv
+README.md
+LICENSE
+Dockerfile
+.dockerignore
+docker-compose.yml
+vercel.json
+.vercelignore
+requirements-dev.txt

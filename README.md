@@ -139,15 +139,121 @@ For Windows:
 
 ### 5. Install Dependencies
 
+- **API runtime only** (used by Docker & Vercel):
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Launch Jupyter Notebook
+- **Streamlit dashboard**:
+
+```bash
+pip install -r requirements-dashboard.txt
+```
+
+- **Tests, notebooks, and full development environment**:
+
+```bash
+pip install -r requirements-dev.txt
+```
+
+### 6. Configure Environment Variables
+
+Copy `.env.example` to `.env` (optional — defaults match the example placeholders):
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Available variables:
+- `MODEL_PATH` (default: `artifacts/churn_pipeline.joblib`)
+- `MODEL_VERSION` (default: `1.0.0`)
+
+### 7. Run Locally
+
+- **FastAPI REST API** (`http://127.0.0.1:8000`, interactive docs at `/docs`):
+
+```bash
+uvicorn api.app:app --host 127.0.0.1 --port 8000 --reload
+```
+
+- **Streamlit Dashboard** (`http://127.0.0.1:8501`):
+
+```bash
+streamlit run app.py
+```
+
+- **Jupyter Notebook**:
 
 ```bash
 jupyter notebook
 ```
+
+### 8. Run Tests & Retrain Model
+
+```bash
+python -m pytest -v
+```
+
+To retrain the production pipeline (`artifacts/churn_pipeline.joblib` and `artifacts/metadata.json`):
+
+```bash
+python scripts/train_model.py
+```
+
+## 🐳 Docker Deployment (Local)
+
+Ports bind to `127.0.0.1` so local services are not exposed publicly.
+
+### FastAPI API (default)
+
+```bash
+# Build and start with Docker Compose
+docker compose up -d --build
+
+# Or build and run directly with Docker
+docker build --target api -t telecom-churn-api:local .
+docker run --rm -p 127.0.0.1:8000:8000 telecom-churn-api:local
+```
+
+Verify the running service:
+
+```bash
+curl http://127.0.0.1:8000/health
+curl -X POST http://127.0.0.1:8000/predict \
+  -H "Content-Type: application/json" \
+  -d "{\"gender\":\"Female\",\"SeniorCitizen\":0,\"Partner\":\"Yes\",\"Dependents\":\"No\",\"tenure\":1,\"PhoneService\":\"No\",\"MultipleLines\":\"No phone service\",\"InternetService\":\"DSL\",\"OnlineSecurity\":\"No\",\"OnlineBackup\":\"Yes\",\"DeviceProtection\":\"No\",\"TechSupport\":\"No\",\"StreamingTV\":\"No\",\"StreamingMovies\":\"No\",\"Contract\":\"Month-to-month\",\"PaperlessBilling\":\"Yes\",\"PaymentMethod\":\"Electronic check\",\"MonthlyCharges\":29.85,\"TotalCharges\":29.85}"
+```
+
+### Streamlit Dashboard (optional Compose profile)
+
+```bash
+docker compose --profile dashboard up -d --build
+```
+
+Stop services:
+
+```bash
+docker compose --profile dashboard down
+```
+
+## ▲ Vercel Deployment
+
+Only the **FastAPI API (`api/app.py`)** is compatible with Vercel's Python serverless ASGI runtime (`vercel.json` routes all requests to `api/app.py` and `.vercelignore` excludes notebooks, datasets, tests, and the Streamlit app).
+
+```bash
+# Deploy with Vercel CLI (requires a Vercel account and login)
+npx vercel
+npx vercel --prod
+```
+
+Optional Vercel project environment variables: `MODEL_PATH` (`artifacts/churn_pipeline.joblib`) and `MODEL_VERSION` (`1.0.0`).
+
+### Limitations & Alternatives
+
+- **Bundle size:** Vercel's standard Python Function limit is 500 MB uncompressed (larger ML bundles require enabling Fluid Compute / Large Functions). Keep root `requirements.txt` limited to API runtime packages.
+- **No root `/` route:** The FastAPI app serves `/health`, `/predict`, `/docs`, and `/openapi.json` (requests to `/` return 404).
+- **Streamlit (`app.py`) is not supported on Vercel** because it requires a persistent WebSocket server. Host the dashboard on **Streamlit Community Cloud**, **Hugging Face Spaces**, **Render**, **Railway**, or **Fly.io** (the `dashboard` stage in `Dockerfile` can be used directly on container hosts).
 
 ## 💡 Expected Business Impact
 

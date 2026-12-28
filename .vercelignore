@@ -1,0 +1,32 @@
+# Version control, secrets & local environments
+.git
+.gitignore
+.env
+.env.*
+.venv
+.venv*
+venv
+.vscode
+
+# Python caches
+__pycache__
+*.py[cod]
+.pytest_cache
+.coverage
+
+# Exclude Streamlit dashboard (not compatible with Vercel serverless runtime)
+app.py
+requirements-dashboard.txt
+requirements-dev.txt
+
+# Exclude notebooks, datasets, training scripts, tests & container config
+eda
+train
+preprocess
+scripts
+tests
+Dockerfile
+.dockerignore
+docker-compose.yml
+README.md
+LICENSE
